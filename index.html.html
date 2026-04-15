@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certidões Judiciais 2026 - Consórcio Magalu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --magalu-blue: #0086ff;
+            --magalu-orange: #ff8a00;
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        
+        .text-magalu-blue { color: var(--magalu-blue); }
+        .bg-magalu-blue { background-color: var(--magalu-blue); }
+        .text-magalu-orange { color: var(--magalu-orange); }
+        .bg-magalu-orange { background-color: var(--magalu-orange); }
+        
+        .card-shadow { box-shadow: 0 4px 20px -2px rgba(0, 134, 255, 0.08); }
+
+        /* Estilo base do link para máxima compatibilidade com PDF */
+        .pdf-link {
+            display: block;
+            text-decoration: none !important;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Ajustes de Impressão para Links Funcionais */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .card { 
+                break-inside: avoid; 
+                border: 1px solid #e2e8f0 !important;
+                box-shadow: none !important;
+                margin-bottom: 20px;
+                transform: none !important;
+            }
+            .pdf-link {
+                border: 1px solid #e2e8f0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .bg-magalu-blue { background-color: #0086ff !important; color: white !important; }
+            .bg-magalu-orange { background-color: #ff8a00 !important; color: white !important; }
+            .text-magalu-orange { color: #ff8a00 !important; }
+        }
+
+        .hover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -5px rgba(0, 134, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-white border-b-4 border-magalu-blue sticky top-0 z-50 no-print shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            <div class="flex items-center gap-6">
+                <div class="flex flex-col select-none">
+                    <div class="text-2xl font-black tracking-tighter leading-none">
+                        <span class="text-magalu-orange">CONSÓRCIO</span>
+                        <span class="text-magalu-blue">MAGALU</span>
+                    </div>
+                </div>
+                <div class="h-10 w-px bg-slate-200 hidden md:block"></div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-slate-900 tracking-tight leading-none uppercase">Certidões Judiciais</h1>
+                    <p class="text-[10px] font-bold text-magalu-blue uppercase tracking-[0.2em] mt-1">Painel Interativo 2026</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 w-full md:w-auto">
+                <div class="relative flex-grow">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-magalu-blue">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <input type="text" id="searchInput" 
+                           class="block w-full pl-10 pr-3 py-2.5 border-2 border-slate-100 rounded-2xl bg-slate-50 focus:bg-white focus:border-magalu-blue focus:ring-0 transition-all text-sm font-semibold" 
+                           placeholder="Filtrar por Estado ou UF...">
+                </div>
+                <button onclick="window.print()" class="bg-magalu-orange hover:bg-orange-600 text-white font-bold py-2.5 px-6 rounded-2xl shadow-lg transition-all flex items-center gap-2 active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+                    PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header PDF -->
+    <div class="hidden print:block text-center py-10">
+        <div class="text-4xl font-black tracking-tighter mb-2">
+            <span class="text-magalu-orange uppercase">CONSÓRCIO</span>
+            <span class="text-magalu-blue uppercase">MAGALU</span>
+        </div>
+        <div class="h-1 w-64 bg-slate-100 mx-auto mb-4 rounded-full"></div>
+        <h1 class="text-3xl font-black text-slate-900 uppercase">Links das Certidões Judiciais</h1>
+        <p class="text-magalu-blue font-bold tracking-widest uppercase text-sm mt-1">Guia Operacional 2026 - Acesso Direto</p>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        
+        <!-- Grid de Cards -->
+        <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16"></div>
+
+        <div id="noResults" class="hidden text-center py-24 text-slate-400 font-bold uppercase tracking-widest">Nenhum resultado encontrado.</div>
+
+        <!-- Observações Finais Corrigidas -->
+        <section class="bg-white border-2 border-slate-100 rounded-[2.5rem] p-8 md:p-12 mb-20 shadow-sm card">
+            <h3 class="text-xl font-black text-magalu-blue uppercase tracking-tight mb-8 flex items-center gap-3">
+                <span class="w-2 h-6 bg-magalu-orange rounded-full"></span>
+                Observações Importantes para a Emissão
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 text-slate-700 leading-relaxed font-medium">
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-blue-50 text-magalu-blue rounded-lg flex items-center justify-center font-bold">1</div>
+                    <p>As certidões <strong>Cíveis e Criminais</strong> das Justiças Federal e Estadual devem ser emitidas sempre de <strong>1º Grau</strong>.</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-blue-50 text-magalu-blue rounded-lg flex items-center justify-center font-bold">2</div>
+                    <p>Na Justiça do Trabalho, a certidão também deve ser solicitada obrigatoriamente de <strong>1º Grau</strong>.</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-orange-50 text-magalu-orange rounded-lg flex items-center justify-center font-bold">!</div>
+                    <p><strong>Atenção:</strong> Não enviar a certidão de débitos trabalhistas (CNDT). Deve-se emitir e enviar sempre a certidão de <strong>Ações Trabalhistas</strong>.</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-orange-50 text-magalu-orange rounded-lg flex items-center justify-center font-bold">PJ</div>
+                    <p>Para <strong>Pessoa Jurídica</strong>, lembre-se de enviar a Certidão Negativa de <strong>Falência, Concordata e Recuperações Judiciais</strong>.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-auto border-t border-slate-200 py-16 bg-white no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="text-2xl font-black tracking-tighter mb-6 uppercase">
+                <span class="text-magalu-orange">Consórcio</span>
+                <span class="text-magalu-blue">Magalu</span>
+            </div>
+            <p class="text-slate-500 font-extrabold text-sm uppercase tracking-widest">© 2026 - Gestão de Documentação Judicial</p>
+        </div>
+    </footer>
+
+    <script>
+        const courtData = [
+            { uf: 'AC', estado: 'Acre', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJAC', tj_url: 'https://esaj.tjac.jus.br/sco/abrirCadastro.do', trt: '14º Região', trt_url: 'https://portal.trt14.jus.br/portal/certidoes' },
+            { uf: 'AL', estado: 'Alagoas', trf: '5º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJAL', tj_url: 'https://www2.tjal.jus.br/sco/abrirCadastro.do', trt: '19º Região', trt_url: 'https://pje.trt19.jus.br/certidoes/inicio' },
+            { uf: 'AP', estado: 'Amapá', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJAP', tj_url: 'https://tucujuris.tjap.jus.br/pages/certidao-publica/certidao-publica.html', trt: '8º Região', trt_url: 'https://pje.trt8.jus.br/certidoes/trabalhista/emissao' },
+            { uf: 'AM', estado: 'Amazonas', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJAM', tj_url: 'https://consultasaj.tjam.jus.br/sco/abrirCadastro.do', trt: '11º Região', trt_url: 'https://portal.trt11.jus.br/index.php/sociedades/servicos-2' },
+            { uf: 'BA', estado: 'Bahia', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJBA', tj_url: 'http://esaj.tjba.jus.br/sco/abrirCadastro.do', trt: '5º Região', trt_url: 'https://www.trt5.jus.br/certidoes' },
+            { uf: 'CE', estado: 'Ceará', trf: '5º Região', trf_url: 'https://certidoes.trf5.jus.br/certidoes2022/', tj: 'TJCE', tj_url: 'https://sirece.tjce.jus.br/sirece-web/nova/solicitacao.jsf', trt: '7º Região', trt_url: 'https://pje.trt7.jus.br/certidoes/inicio' },
+            { uf: 'DF', estado: 'Distrito Federal', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJDFT', tj_url: 'https://cnc.tjdft.jus.br/solicitacao-externa', trt: '10º Região', trt_url: 'https://www.trt10.jus.br/servicos//certidao/' },
+            { uf: 'ES', estado: 'Espírito Santo', trf: '2º Região', trf_url: 'https://balcaojus.trf2.jus.br/balcaojus/#/consultar-certidao', tj: 'TJES', tj_url: 'https://sistemas.tjes.jus.br/certidaonegativa/sistemas/certidao/CERTIDAOPESQUISA.cfm', trt: '17º Região', trt_url: 'https://www.trt17.jus.br/web/servicos/w/certidao-eletronica-de-acoes-trabalhistas' },
+            { uf: 'GO', estado: 'Goiás', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJGO', tj_url: 'https://www.tjgo.jus.br/index.php/processos/emissao-de-certidoes', trt: '18º Região', trt_url: 'https://sistemas.trt18.jus.br/consultasPortal/pages/Processuais/Certidao.seam' },
+            { uf: 'MA', estado: 'Maranhão', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJMA', tj_url: 'https://jurisconsult.tjma.jus.br/#/certidao-generate-state-certificate-form', trt: '16º Região', trt_url: 'https://pje.trt16.jus.br/certidoes/inicio' },
+            { uf: 'MT', estado: 'Mato Grosso', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJMT', tj_url: 'https://sec.tjmt.jus.br/emitir-certidao-de-primeiro-grau?opcaoCertidao=1', trt: '23º Região', trt_url: 'https://portal.trt23.jus.br/portal/certid%C3%B5es-e-guias-de-recolhimento' },
+            { uf: 'MS', estado: 'Mato Grosso do Sul', trf: '3º Região', trf_url: 'https://web.trf3.jus.br/certidao/Certidao/Solicitar', tj: 'TJMS', tj_url: 'https://esaj.tjms.jus.br/sco/abrirCadastro.do', trt: '24º Região', trt_url: 'https://www.trt24.jus.br/web/guest/certidoes-e-guias-de-depoito' },
+            { uf: 'MG', estado: 'Minas Gerais', trf: '6º Região', trf_url: 'https://sistemas.trf6.jus.br/certidao/#/solicitacao', tj: 'TJMG', tj_url: 'https://rupe.tjmg.jus.br/rupe/justica/publico/certidoes/criarSolicitacaoCertidao.rupe?solicitacaoPublica=true', trt: '3º Região', trt_url: 'https://portal.trt3.jus.br/internet/servicos/certidoes' },
+            { uf: 'PA', estado: 'Pará', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJPA', tj_url: 'https://consultas.tjpa.jus.br/certidao/pages/pesquisaGeralCentralCertidao.action', trt: '8º Região', trt_url: 'https://www.trt8.jus.br/servicos/certidoes' },
+            { uf: 'PB', estado: 'Paraíba', trf: '5º Região', trf_url: 'https://certidoes.trf5.jus.br/certidoes2022/', tj: 'TJPB', tj_url: 'https://app.tjpb.jus.br/certo/paginas/publico/solicitarCertidao.jsf', trt: '13º Região', trt_url: 'https://www.trt13.jus.br/transparencia/informacoes-diversas/certidoes' },
+            { uf: 'PR', estado: 'Paraná', trf: '4º Região', trf_url: 'https://www2.trf4.jus.br/trf4/processos/certidao/index.php', tj: '-', tj_url: '#', trt: '9º Região', trt_url: 'https://pje.trt9.jus.br/certidoes/inicio' },
+            { uf: 'PE', estado: 'Pernambuco', trf: '5º Região', trf_url: 'https://certidoes.trf5.jus.br/certidoes2022/', tj: 'TJPE', tj_url: 'https://www.tjpe.jus.br/certidoes', trt: '6º Região', trt_url: 'https://www.trt6.jus.br/portal/certidoes-e-guias-de-recolhimento' },
+            { uf: 'PI', estado: 'Piauí', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJPI', tj_url: 'https://www.tjpi.jus.br/themisconsulta/certidao', trt: '22º Região', trt_url: 'https://www.trt22.jus.br/portal/certidoes' },
+            { uf: 'RJ', estado: 'Rio de Janeiro', trf: '2º Região', trf_url: 'https://balcaojus.trf2.jus.br/balcaojus/#/consultar-certidao', tj: 'TJRJ', tj_url: 'https://www4.tjrj.jus.br/Portal-Extrajudicial/certidao/judicial/selecionarComarcas', trt: '1º Região', trt_url: 'https://www.trt1.jus.br/web/guest/certidoes' },
+            { uf: 'RN', estado: 'Rio Grande do Norte', trf: '5º Região', trf_url: 'https://certidoes.trf5.jus.br/certidoes2022/', tj: 'TJRN', tj_url: 'https://pje1gconsulta.tjrn.jus.br/consultapublica/ConsultaPublica/listView.seam', trt: '21º Região', trt_url: 'https://www.trt21.jus.br/servicos/certidao-de-acoes-trabalhistas' },
+            { uf: 'RS', estado: 'Rio Grande do Sul', trf: '4º Região', trf_url: 'https://www2.trf4.jus.br/trf4/processos/certidao/index.php', tj: 'TJRS', tj_url: 'https://www.tjrs.jus.br/novo/processos-e-servicos/servicos-processuais/emissao-de-antecedentes-e-certidoes/', trt: '4º Região', trt_url: 'https://www.trt4.jus.br/portais/trt4/certidoes-e-guias-de-recolhimento' },
+            { uf: 'RO', estado: 'Rondônia', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJRO', tj_url: 'https://webapp.tjro.jus.br/certidaoonline/pages/cnpg.xhtml', trt: '14º Região', trt_url: 'https://portal.trt14.jus.br/portal/certidoes' },
+            { uf: 'RR', estado: 'Roraima', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJRR', tj_url: 'http://certidao.tjrr.jus.br/certidao/pages/certidao/certidao-negativa', trt: '11º Região', trt_url: 'https://portal.trt11.jus.br/index.php/sociedades/servicos-2' },
+            { uf: 'SC', estado: 'Santa Catarina', trf: '4º Região', trf_url: 'https://www2.trf4.jus.br/trf4/processos/certidao/index.php', tj: 'TJSC', tj_url: 'https://www.tjsc.jus.br/web/judicial/certidoes', trt: '12º Região', trt_url: 'https://pje.trt12.jus.br/certidoes/inicio' },
+            { uf: 'SP', estado: 'São Paulo', trf: '3º Região', trf_url: 'https://web.trf3.jus.br/certidao/Certidao/Solicitar', tj: 'TJSP', tj_url: 'https://esaj.tjsp.jus.br/sco/abrirCadastro.do', trt_regioes: [{label: '2º Região (Capital)', url: 'https://pje.trt2.jus.br/certidoes/trabalhista/emissao'}, {label: '15º Região (Interior)', url: 'https://trt15.jus.br/servicos/certidoes/certidao-eletronica-de-acoes-trabalhistas-ceat'}] },
+            { uf: 'SE', estado: 'Sergipe', trf: '5º Região', trf_url: 'https://certidoes.trf5.jus.br/certidoes2022/', tj: 'TJSE', tj_url: 'https://www.tjse.jus.br/portal/servicos/judiciais/certidao-judicial', trt: '20º Região', trt_url: 'https://pje.trt20.jus.br/certidoes/inicio' },
+            { uf: 'TO', estado: 'Tocantins', trf: '1º Região', trf_url: 'https://sistemas.trf1.jus.br/certidao/#/solicitacao', tj: 'TJTO', tj_url: 'https://eproc1.tjto.jus.br/eprocV2_prod_1grau/externo_controlador.php?acao=cj_online', trt: '10º Região', trt_url: 'https://pje.trt10.jus.br/certidoes/trabalhista/emissao' },
+        ];
+
+        const container = document.getElementById('gridContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        function render(filter = '') {
+            container.innerHTML = '';
+            const filtered = courtData.filter(i => 
+                i.estado.toLowerCase().includes(filter.toLowerCase()) || i.uf.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-[2rem] border-2 border-slate-50 card-shadow card p-6 hover-card';
+                
+                let trtSection = `<a href="${item.trt_url}" target="_blank" class="pdf-link bg-magalu-orange text-white">TRT ${item.trt}</a>`;
+                if (item.uf === 'SP') {
+                    trtSection = item.trt_regioes.map(r => `<a href="${r.url}" target="_blank" class="pdf-link bg-magalu-orange text-white" style="font-size: 11px; padding: 10px;">${r.label}</a>`).join('');
+                }
+
+                let tjButton = `<a href="${item.tj_url}" target="_blank" class="pdf-link border-2 border-slate-200 text-slate-700"><span>${item.tj}</span></a>`;
+                if (item.tj === '-') tjButton = `<div class="pdf-link bg-slate-50 text-slate-400 border-2 border-dashed border-slate-200 cursor-not-allowed">Não Aplicável</div>`;
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center bg-magalu-orange text-white text-lg font-black rounded-2xl shadow-lg">${item.uf}</div>
+                        <h3 class="font-extrabold text-slate-800 tracking-tight text-xl">${item.estado}</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-[10px] font-black text-magalu-blue uppercase tracking-widest block mb-2 px-1">Justiça Federal</span>
+                            <a href="${item.trf_url}" target="_blank" class="pdf-link bg-magalu-blue text-white">TRF ${item.trf}</a>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-2 px-1">Justiça Estadual</span>
+                            ${tjButton}
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black text-magalu-orange uppercase tracking-widest block mb-2 px-1">Justiça do Trabalho</span>
+                            ${trtSection}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            document.getElementById('noResults').className = filtered.length ? 'hidden' : 'py-24 text-center text-slate-400 font-bold uppercase tracking-widest';
+        }
+
+        searchInput.addEventListener('input', (e) => render(e.target.value));
+        render();
+    </script>
+</body>
+</html>
